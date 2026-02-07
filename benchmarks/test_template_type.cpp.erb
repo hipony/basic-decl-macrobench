@@ -1,0 +1,27 @@
+// Benchmark: Template type instantiation
+// Tests the compile-time cost of instantiating template types
+// This should be significantly more expensive than plain type declarations
+
+#include <cstddef>
+
+// Simple template that will be instantiated many times
+template<int N>
+struct TemplateType {
+    static constexpr int value = N;
+    int data[N % 10 + 1];  // Variable size to prevent optimizations
+};
+
+#if defined(METABENCH)
+<% (0...n).each do |i| %>
+using Type<%= i %> = TemplateType<<%= i %>>;
+<% end %>
+#endif
+
+// Force instantiation to prevent optimization
+int main() {
+#if defined(METABENCH)
+    return sizeof(Type0);
+#else
+    return 0;
+#endif
+}

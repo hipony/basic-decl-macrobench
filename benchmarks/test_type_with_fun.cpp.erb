@@ -1,0 +1,8 @@
+#if defined(METABENCH)
+<% (1..n).each do |i| %>
+struct Type<%= i %> {
+    int x;
+};
+void function<%= i %>(Type<%= i %> x);
+<% end %>
+#endif

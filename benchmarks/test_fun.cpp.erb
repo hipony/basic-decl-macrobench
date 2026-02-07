@@ -1,0 +1,5 @@
+#if defined(METABENCH)
+<% (1..n).each do |i| %>
+void function<%= i %>(int x);
+<% end %>
+#endif

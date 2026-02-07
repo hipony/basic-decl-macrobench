@@ -1,0 +1,7 @@
+struct MyClass {
+#if defined(METABENCH)
+<% (1..n).each do |i| %>
+    void member<%= i %>(int x);
+<% end %>
+#endif
+};
